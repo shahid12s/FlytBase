@@ -31,7 +31,7 @@ This guide covers deploying **DroneGuard AI** with:
 | --- | --- | --- |
 | `GEMINI_API_KEY` | Your Google Gemini API key | Kept server-side only (`sync: false`) |
 | `GEMINI_MODEL` | `gemini-3.5-flash-lite` | Optional; defaults to `gemini-3.5-flash-lite` |
-| `ALLOWED_ORIGINS` | `https://<your-project>.vercel.app` | Exact Vercel origin (comma-separated if multiple) |
+| `ALLOWED_ORIGINS` | `https://droneguard.vercel.app` | Exact Vercel origin (comma-separated if multiple) |
 | `ALLOWED_ORIGIN_REGEX` | `https://.*\.vercel\.app` | Optional, if you want Vercel preview URLs allowed |
 | `DATABASE_URL` | `sqlite:////var/data/droneguard.db` | Matches the Render persistent disk mount path |
 | `AUTO_INDEX_ON_STARTUP` | `true` | Seeds `frames.json` once idempotently on startup |
@@ -41,7 +41,7 @@ This guide covers deploying **DroneGuard AI** with:
 
 | Variable | Value | Notes |
 | --- | --- | --- |
-| `VITE_API_BASE_URL` | `https://<your-service>.onrender.com` | No trailing slash; baked in at build time |
+| `VITE_API_BASE_URL` | `https://droneguard-p90i.onrender.com` | No trailing slash; baked in at build time |
 
 ---
 
@@ -60,11 +60,11 @@ Make sure `.gitignore` excludes `backend/.env`, `backend/.venv/`, `backend/data/
    - **Health Check Path:** `/health`
    - **Disk (Starter+ plan):** Name `droneguard-sqlite-data`, Mount Path `/var/data`, Size `1 GB`
 3. Add `GEMINI_API_KEY` and temporarily set `ALLOWED_ORIGINS` to `http://localhost:5173` (you'll update it right after Step 3).
-4. Deploy and copy your live Render URL (e.g., `https://droneguard-ai-api.onrender.com`).
+4. Live Render URL: `https://droneguard-p90i.onrender.com`.
 5. Verify:
-   - `GET https://<render-url>/health` returns `{"status":"ok","service":"DroneGuard AI","version":"0.6.0"}`.
-   - `GET https://<render-url>/docs` loads Swagger UI.
-   - `GET https://<render-url>/api/stats` returns `total_frames: 18` if `AUTO_INDEX_ON_STARTUP=true`.
+   - `GET https://droneguard-p90i.onrender.com/health` returns `{"status":"ok","service":"DroneGuard AI","version":"0.6.0"}`.
+   - `GET https://droneguard-p90i.onrender.com/docs` loads Swagger UI.
+   - `GET https://droneguard-p90i.onrender.com/api/stats` returns `total_frames: 18` if `AUTO_INDEX_ON_STARTUP=true`.
 
 ### Step 3: Deploy the Frontend on Vercel
 1. In Vercel, click **Add New → Project** and import the same GitHub repository.
@@ -74,16 +74,16 @@ Make sure `.gitignore` excludes `backend/.env`, `backend/.venv/`, `backend/data/
    - **Build Command:** `npm run build`
    - **Output Directory:** `dist`
 4. Add environment variable:
-   - `VITE_API_BASE_URL` = `https://<your-render-service>.onrender.com` (no trailing slash).
-5. Click **Deploy** and copy your live Vercel URL (e.g., `https://droneguard-ai.vercel.app`).
+   - `VITE_API_BASE_URL` = `https://droneguard-p90i.onrender.com` (no trailing slash).
+5. Live Vercel URL: `https://droneguard.vercel.app`.
 
 ### Step 4: Update Render CORS
 1. Go back to Render → your service → **Environment**.
-2. Update `ALLOWED_ORIGINS` to your exact Vercel URL (e.g., `https://droneguard-ai.vercel.app`).
+2. Update `ALLOWED_ORIGINS` to `https://droneguard.vercel.app`.
 3. Save and let Render redeploy.
 
 ### Step 5: Post-Deployment Verification
-1. Open `https://<your-project>.vercel.app` and confirm the sidebar shows **API Online (v0.6.0)**.
+1. Open `https://droneguard.vercel.app` and confirm the sidebar shows **API Online (v0.6.0)**.
 2. Confirm **Overview** displays `18` indexed frames (or click **Index Frames** if `AUTO_INDEX_ON_STARTUP` was `false`).
 3. Click **Evaluate Alerts** and confirm `7` alerts appear under **Security Alerts**.
 4. Acknowledge one alert, refresh the page (`F5`), and verify the status persists.

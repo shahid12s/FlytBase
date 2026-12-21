@@ -92,7 +92,7 @@ app = FastAPI(
 # Configure CORS from environment variables (strip trailing slashes for exact Origin matching)
 raw_origins = os.getenv(
     "ALLOWED_ORIGINS",
-    "http://localhost:5173,http://127.0.0.1:5173",
+    "http://localhost:5173,http://127.0.0.1:5173,https://droneguard.vercel.app",
 )
 allowed_origins = [
     origin.strip().rstrip("/")
